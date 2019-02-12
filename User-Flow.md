@@ -1,6 +1,8 @@
 This document covers how a new user would be processed within the application.  
-First Connection to a server hosting the application code is established and the `registerUser` command is invoked.
+First Connection to a server hosting the application code (found by the applications `recourceId`) is established and the `registerUser` command is invoked.  
 It returns the created `recourceId` and a `secret` to the connection which registerd the user. After this step the user can already receive messages.  
-After this you should authenticate the user. This is done by using `loginUser` with the `recourceId` and the secret received from registration.  
+After this you should authenticate the user. This is done by using [`loginUser`](https://git.coflnet.com/search?utf8=%E2%9C%93&search=loginUser&group_id=&project_id=3&search_code=true&repository_ref=master)  with the `recourceId` and the secret received from registration.  
 This upgrades the connection and you can now execute commands like `createDevice` or `addDevice` which will create or add a device respectively. While a user can receive messages, only devices can be pushed to.  
-A message for a user will be distributed to all devices authenticated. 
+A message for a user will be distributed to all devices authenticated.  
+
+devices should subscribe to the users messagestream
