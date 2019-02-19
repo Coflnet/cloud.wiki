@@ -16,3 +16,6 @@ Which results in the username being updated, this command can also be distribute
 
 In the following image you can get an idea how the update is distributed
 ![update_distribution](uploads/0879240a50557d04b1207e753afbce90/update_distribution.png)
+
+
+If the Updating server doesn't have a reference to all managing servers it should just send the update to the `main managing server` (The server which created the resource) This can also be the default implementation.
