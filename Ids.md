@@ -17,5 +17,7 @@ Example (dec) `123456789-0000001` (Was an id on 30. Nov 2003)
 This is calculated via the `c#` `DateTime.Ticks`.
 
 
-
+### Special Ids
+To send commands to a server the `ResourceId` is simply set to 0.
+If a client receives a command where the receiver is 0-0 it will assume that the receiver is itself.
 
