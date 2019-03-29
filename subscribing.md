@@ -7,8 +7,16 @@ If eg an user wants to subscribe to another users profile following steps happen
 
 Now updates will be forwarded to each user like this:
 
-OWNER -> resourceServer -> managingServer -> user
-                                          -> anotherUser
-                                          -> alsoAnInterestedUser
-                        -> anotherManagingServer -> yetAnotherUser
+
+```mermaid
+graph TD;
+  OWNER -- changing Command -->resourceServer ;
+  resourceServer  -->managingServer ;
+  resourceServer -->anotherManagingServer;
+  managingServer -->user;
+  managingServer -->anotherUser;
+  managingServer -->alsoAnInterestedUser;
+  anotherManagingServer -->yetAnotherUser;
+  resourceServer -->userOnTheResourceServer;
+```
 
