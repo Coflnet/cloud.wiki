@@ -5,5 +5,10 @@ If eg an user wants to subscribe to another users profile following steps happen
 2. The managing server subscribes to the resource on the resources server (which tests permissions and may deny the request)
 3. The managing server clones the resource and adds a detailed Access object to the resource wich contains the userId
 
-Now updates will be forwarded to each user.
+Now updates will be forwarded to each user like this:
+
+OWNER -> resourceServer -> managingServer -> user
+                                          -> anotherUser
+                                          -> alsoAnInterestedUser
+                        -> anotherManagingServer -> yetAnotherUser
 
