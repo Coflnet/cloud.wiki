@@ -9,7 +9,7 @@ Now updates will be forwarded to each user like this:
 
 
 ```mermaid
-graph TD;
+graph LR;
   OWNER -- changing Command -->resourceServer ;
   resourceServer  -->managingServer ;
   resourceServer -->anotherManagingServer;
@@ -18,5 +18,6 @@ graph TD;
   managingServer -->alsoAnInterestedUser;
   anotherManagingServer -->yetAnotherUser;
   resourceServer -->userOnTheResourceServer;
+click user "https://git.coflnet.com/ekwav/cloud/wikis"
 ```
 
