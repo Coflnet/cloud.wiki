@@ -1,4 +1,4 @@
-Usually a command is routed to the managing node that created the resource the command targets (found by the `serverId` part of its id). But when the managing node temporary or permanently goes down or is unreachable nothing can be updated which can be a frustrating user experience.  
+Usually a command is routed to the managing node that created the resource the command targets (found by the `serverId` part of its id), exeuted there and then distributed to [subscribers](subscribing). But when the managing node temporary or permanently goes down or is unreachable nothing can be updated which can be a frustrating user experience.  
 
 To migrate this there are the so called `sibling managing nodes` that are also used for load balancing heavy requested resources or reducing response time. Essentially they are complete or partial clones of the main managing node close or anywhere else in the world. All updates are replicated to them when the managing node receives them and the managing node only responses with an `accepted` response when 51% of them did that to him.
 
