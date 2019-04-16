@@ -25,8 +25,24 @@ linkStyle 4 stroke:#99f
 The `main managing node` will continue to attempt to send the updating command to `sibling Node 2`.
 
 ## Main managing node fails
-In case the `main managing node` is unreachable the sibling managing node 1 will be promoted to the `main managing node` by one of the location controller of the location where the `main managing node` is located. It will then start accepting and executing as well as distributing incoming commands.
+In case the `main managing node` is unreachable the `sibling managing node 1` will be promoted to the `main managing node` by one of the location controller of the location where the `main managing node` is located. It will then start accepting and executing as well as distributing incoming commands.
+```mermaid
+graph LR;
+USER-- update --> managingNode
+USER-- update --> siblingNode1[sibbling Node 1]
+siblingNode1-- update-->managingNode
+siblingNode1-- update-->siblingNode2
+siblingNode1-- update-->siblingNode3
+siblingNode3-- ok-->siblingNode1
+siblingNode2-- ok-->siblingNode1
+siblingNode1-- ok --> USER
 
+style managingNode stroke:#900
+linkStyle 2 stroke:#900
+linkStyle 0 stroke:#900
+
+```
+The red lines are failing because the `main managing node` is unreachable.
 
 
 ## Implementation
