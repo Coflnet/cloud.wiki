@@ -1,0 +1,34 @@
+Usually a command is routed to the managing node that created the resource the command targets (found by the `serverId` part of its id). But when the managing node temporary or permanently goes down or is unreachable nothing can be updated which can be a frustrating user experience.  
+
+To migrate this there are the so called `sibling managing nodes` that are also used for load balancing heavy requested resources or reducing response time. Essentially they are complete or partial clones of the main managing node close or anywhere else in the world. All updates are replicated to them when the managing node receives them and the managing node only responses with an `accepted` response when 51% of them did that to him.
+
+Example: 
+```mermaid
+graph LR;
+
+USER-- update --> managingNode
+managingNode-- update-->siblingNode1[sibbling Node 1]
+managingNode-- update-->siblingNode2
+managingNode-- update-->siblingNode3
+siblingNode1-- ok-->managingNode
+siblingNode3-- ok-->managingNode
+managingNode-- ok --> USER
+
+linkStyle 6 stroke:#99f
+linkStyle 5 stroke:#99f
+linkStyle 4 stroke:#99f
+
+```
+* main managing node receives update and distributes it
+* receives oks from 2 of 3 (66%) nodes 
+* sends oks to the executer
+The `main managing node` will continue to attempt to send the updating command to `sibling Node 2`.
+
+## Main managing node fails
+In case the `main managing node` is unreachable the sibling managing node 1 will be promoted to the `main managing node` by one of the location controller of the location where the `main managing node` is located. It will then start accepting and executing as well as distributing incoming commands.
+
+
+
+## Implementation
+This design is archived with the redundant reference concept which internally is just a List of sibling managing nodes.
+ 
