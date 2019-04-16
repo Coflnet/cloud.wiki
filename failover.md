@@ -44,6 +44,13 @@ linkStyle 0 stroke:#900
 ```
 The red lines are failing because the `main managing node` is unreachable.
 
+## Adding a sibling node
+You can add a sibling node at almost every time via the `registerSibling` command on the `location Controller` (which is responsible for controlling the node resource representation) It will verify your request and then tell the main managing node to add the new server. You will see `syncResource` commands invoked by the `main managing node` until you have all resources, then immediately every new updating command to the resources, as well as first reading commands from clients soon after that.
+1. request
+2. syncing (while the managing node records updating commands)
+3. revival of the recorded updating commands
+4. normal operation 
+
 
 ## Implementation
 This design is archived with the redundant reference concept which internally is just a List of sibling managing nodes.
