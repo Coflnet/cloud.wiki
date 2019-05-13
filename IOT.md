@@ -5,7 +5,7 @@ it looks like this - the length in bytes:
 * options -1 (clues how the next bits should be interpreted)
 * sender -16
 * receiver - 16
-* type - 1
+* (command) type - 1
 * mlen - 2
 * payload - 0 to 65000 
     - signature - 64 (optional)
@@ -19,11 +19,78 @@ If you have sufficient memory and cpu power please us the normal ssl webscoket s
 
 You might ask yourself why signature is optional and how this is determined. This as well is because the total header size with encryption header is already `72` bytes for end to end encrypted messages and additional 36 for a total of 108 bytes when sent encrypted to the server.
 However this could already be too much for the arduino considering you also need an encryption key and state as well as the library and don't forget your own code.  
-So how do disable/enable signature?  
-You do it by setting the 8th bit of the `options` to 1/0
+So how do enable/disable signature?  
+You do it by setting the 8th bit of the `options` to 1/0. Obviously you will have to prepend the payload with the signature if you do this.
 
 message options by byte backwards [87654321]:  
 1. : signature yes/no
+2. Not assigned
+2. Not assigned
+2. Not assigned
+2. Not assigned
+2. Not assigned
+2. Protocol update
+2. Protocol update
 
 
 
+Then there is a predifined set of commands
+1 byte indicating content type if command type is message
+x01 message
+x02 image
+x03 audio
+
+
+
+
+// 0x setup/security
+0x01 client hello
+0x02 server hello
+0x03 choosen cypher/setup
+0x04 finish
+// encrypted server
+// end to end
+0x05 continue server session
+
+0x06 request public key
+0x07 public key(s)
+0x08 session setup
+
+// 1x,2x  messages
+0x10 normal msg
+0x11 received (either side confirms)
+0x12 receiver received
+0x13 receiver has seen
+
+0x20 group message
+
+// 3x general flow
+0x30 login
+0x31 logout
+0x32 register
+
+// 4x errors
+0x40 rate limit exceeded
+0x41 pass_token
+
+// 0x5x media flow
+0x50 file (specified in the payload)
+0x51 png
+0x52 jpg
+0x53 gif
+0x54 mp3
+0x55 wav
+0x56 mp4
+0x57 executable
+
+// 0x6x sensors
+0x60 temperature
+0x61 brightness
+0x62 water amount
+0x63 loudness
+0x64 speed 
+0x65 location (GPS)
+
+
+// 0x7x extentions
+0x70 type encrypted within the payload
