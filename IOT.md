@@ -35,62 +35,63 @@ message options by byte backwards [87654321]:
 
 
 Then there is a predifined set of commands
-1 byte indicating content type if command type is message
-x01 message
-x02 image
-x03 audio
-
 
 
 
 // 0x setup/security
-0x01 client hello
-0x02 server hello
-0x03 choosen cypher/setup
-0x04 finish
+- 0x01 client hello
+- 0x02 server hello
+- 0x03 choosen cypher/setup
+- 0x04 finish
 // encrypted server
 // end to end
-0x05 continue server session
+- 0x05 continue server session
 
-0x06 request public key
-0x07 public key(s)
-0x08 session setup
+- 0x06 request public key
+- 0x07 public key(s)
+- 0x08 session setup
 
 // 1x,2x  messages
-0x10 normal msg
-0x11 received (either side confirms)
-0x12 receiver received
-0x13 receiver has seen
+- 0x10 normal msg
+- 0x11 received (either side confirms)
+- 0x12 receiver received
+- 0x13 receiver has seen
 
-0x20 group message
+- 0x20 group message
 
 // 3x general flow
-0x30 login
-0x31 logout
-0x32 register
+- 0x30 login
+- 0x31 logout
+- 0x32 register
 
 // 4x errors
-0x40 rate limit exceeded
-0x41 pass_token
+- 0x40 rate limit exceeded
+- 0x41 pass_token
 
 // 0x5x media flow
-0x50 file (specified in the payload)
-0x51 png
-0x52 jpg
-0x53 gif
-0x54 mp3
-0x55 wav
-0x56 mp4
-0x57 executable
+- 0x50 file (specified in the payload)
+- 0x51 png
+- 0x52 jpg
+- 0x53 gif
+- 0x54 mp3
+- 0x55 wav
+- 0x56 mp4
+- 0x57 executable
 
 // 0x6x sensors
-0x60 temperature
-0x61 brightness
-0x62 water amount
-0x63 loudness
-0x64 speed 
-0x65 location (GPS)
+- 0x60 temperature
+- 0x61 brightness
+- 0x62 water amount
+- 0x63 loudness
+- 0x64 speed 
+- 0x65 location (GPS)
 
 
 // 0x7x extentions
-0x70 type encrypted within the payload
+- 0x70 type encrypted within the payload
+
+
+additionally there is 1 byte in the encypted payload indicating content type if command type is message
+- x01 message
+- x02 image
+- x03 audio
