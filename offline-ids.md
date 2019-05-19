@@ -21,3 +21,5 @@ Client-- createUser 0.2 --> Server
 Client-- addFriend 0.2 0.1 --> Server
 
 ```
+
+The addFriend would fail because the id is not known by the server anymore when the command comes in.
