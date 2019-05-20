@@ -57,6 +57,9 @@ Then there is a predifined set of commands
 - 0x12 receiver received
 - 0x13 receiver has seen
 
+- 0x17 store data /message
+- 0x18 get data/message
+
 - 0x20 group message
 
 // 3x general flow
