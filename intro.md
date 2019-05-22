@@ -11,7 +11,12 @@ Then there are instances of the cloud generally called `Core`. There is `ServerC
 All of the `Referenceable`s are in managed by the `ReferenceManager`.
 
 ## But how is it done?
-After choosing a core with the `Init()` method e.g. `ClientCore.Init()` you send commands like this `CoflnetCore.Instance.SendCommand<CommandClass,DataClass>(receiver,data);`
+After choosing a core with the `Init()` method e.g. `ClientCore.Init()` you send commands like this 
+```
+CoflnetCore.Instance.SendCommand<CommandClass,DataClass>(receiver,data);
+```
 this will first look at the `CommandClass` find out if it should instantly apply it to the local `ReferenceManager`, if so it does.
 Then it serializes the `data` as `DataClass` and tries to send it to the managing server, if it fails the serialized command is stored and sending is retried periodically.
+
+When the server receives the command in searches for the `Referenceable` validates the comand makes sure the sender is allowed to execute the command executes it and may distribute it to other `Referenceables` eg `Device` to sync it.
 
