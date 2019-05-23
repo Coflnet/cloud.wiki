@@ -20,6 +20,7 @@ Then there are instances of the cloud generally called `Core`. There is `ServerC
 
 All of the `Referenceable`s are in managed by the [`ReferenceManager`](https://git.coflnet.com/ekwav/cloud/blob/master/Core/Scripts/Data/ReferenceManager.cs).
 
+You should use `CoflnetCore.Instance` which is an `ServerCore`, `ClientCore` or`DevCore`to send Commands and interact with the framework.
 
 
 
@@ -32,7 +33,7 @@ CoflnetCore.Instance.SendCommand<CommandClass,DataClass>(receiver,data);
 this will first look at the `CommandClass` find out if it should instantly apply it to the local [`ReferenceManager`](https://git.coflnet.com/ekwav/cloud/blob/master/Core/Scripts/Data/ReferenceManager.cs), if so it does.
 Then it serializes the `data` as `DataClass` and tries to send it to the managing server, if it fails the serialized command is stored and sending is retried periodically.
 
-When the server receives the command in searches for the `Referenceable` validates the comand makes sure the sender is allowed to execute the command executes it and may distribute it to other `Referenceables` eg `Device` to sync it.
+When the server receives the command it searches for the `Referenceable` in its `ReferenceManager`, validates the comand, makes sure the sender is allowed to execute the command, executes it and may distribute it to other `Referenceables` eg a `Device` to sync it.
 
 ## Make own `Referenceable`
 You can make your own `Referenceable` by inheriting the class `Referenceable`. To make it globaly available you should call `.AssignId()` which will assign an id (currently only on a server). Your class will need to implement a [`CommandController`](https://git.coflnet.com/ekwav/cloud/blob/master/Core/Scripts/CommandController.cs) which contains all Command that are available to be executed. You may want to register commands in the [static] constructor of your class to make them available.
