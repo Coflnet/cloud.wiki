@@ -27,7 +27,7 @@ You should use `CoflnetCore.Instance` which is an `ServerCore`, `ClientCore` or`
 ## But how is it done?
 
 After choosing a core with the `Init()` method e.g. `ClientCore.Init()` you send commands like this 
-```
+```java
 CoflnetCore.Instance.SendCommand<CommandClass,DataClass>(receiver,data);
 ```
 this will first look at the `CommandClass` find out if it should instantly apply it to the local [`ReferenceManager`](https://git.coflnet.com/ekwav/cloud/blob/master/Core/Scripts/Data/ReferenceManager.cs), if so it does.
