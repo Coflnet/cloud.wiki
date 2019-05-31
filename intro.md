@@ -50,3 +50,18 @@ In `Execute(MessageData data)` you should use `data` to do interactions with the
 You can extend the CommandController of eg the `ClientCore` and use custom extentions by altering the [`ClientExtentions`](https://git.coflnet.com/ekwav/cloud/blob/master/Client/ClientExtentions.cs) class. You can add any classes there that implement `IRegisterCommands` which requires a method that gets the `Core` `CommandController` on which you can register your own commands.
 A similar class ([ServerExtentions](https://git.coflnet.com/ekwav/cloud/blob/master/Server/ServerExtentions.cs) exists on the server where you can also register your extentions.
  
+
+# Why would I use it?
+You should use it if you have to 
+* transmit data 
+* from multiple users or devices from one to another
+* at scale
+* encrypted
+* and comply with local rules and laws in countries accross the world
+* easily 
+
+You can call one function in your clients code base and the framework will make sure the data you want to send will reach its target (one or multiple devices) end to end encrypted, anonymously, anywhere in the world, at scale also if the target or the device is currently offline.
+
+Usecases considered:
+* secure and anonymous [chat] messaging
+* asyncronous round based gaming
