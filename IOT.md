@@ -53,9 +53,10 @@ Then there is a predifined set of commands
 // end to end
 - 0x05 continue server session
 
-- 0x06 request public key
-- 0x07 public key(s)
-- 0x08 session setup
+- 0x06 key upload
+- 0x07 request public key 
+- 0x08 public key(s) (for setup)
+- 0x09 session setup
 
 // 1x,2x  messages
 - [0x10](command/chat-message-lite) normal msg (lite)
@@ -104,3 +105,19 @@ additionally there is 1 byte in the encypted payload indicating content type if 
 - x01 message
 - x02 image
 - x03 audio
+
+
+Libhydrogen session setup
+```mermaid
+graph LR;
+
+B -- keys 0x06 --> cloud
+A[User A mobile] -- get key 0x07 --> cloud
+cloud -- keys 0x08 --> A
+A -- setup 0x09 --> cloud
+cloud -- setup 0x09 --> B
+A -- message 0x10 --> cloud
+cloud -- message 0x10 --> B
+
+
+```
