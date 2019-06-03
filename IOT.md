@@ -53,7 +53,7 @@ Then there is a predifined set of commands
 - 0x08 session setup
 
 // 1x,2x  messages
-- 0x10 normal msg
+- [0x10](command/chat-message-lite) normal msg (lite)
 - 0x11 received (either side confirms)
 - 0x12 receiver received
 - 0x13 receiver has seen
