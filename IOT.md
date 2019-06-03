@@ -5,6 +5,7 @@ it looks like this - the length in bytes:
 * options -1 (clues how the next bits should be interpreted)
 * sender -16
 * receiver - 16
+* mId - 4 (counter)
 * (command) type - 1
 * mlen - 2
 * payload - 0 to 65000 
