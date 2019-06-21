@@ -65,3 +65,4 @@ You can call one function in your clients code base and the framework will make 
 Usecases considered:
 * secure and anonymous [chat] messaging
 * asyncronous round based gaming
+* profile managing
