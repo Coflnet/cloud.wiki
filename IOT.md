@@ -66,7 +66,7 @@ Then there is a predifined set of commands
 
 - 0x17 store data /message
 - 0x18 get data/message
-
+- 0x19 receive data/message
 - 0x20 group message
 
 // 3x general flow
