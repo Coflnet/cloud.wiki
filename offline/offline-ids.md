@@ -23,3 +23,4 @@ Client-- addFriend 0.2 0.1 --> Server
 ```
 
 The addFriend would fail because the id is not known by the server anymore when the command comes in.
+To migrate this, a  basic check (if the serverId is 0) is performed before the command is sent to the server. If so, it is attempted to load the resource and replace the commands id with the `id` of the `Resource`. Since old local ids contain redirects to global ids, this method will set the id correctly.
