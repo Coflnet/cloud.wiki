@@ -1,7 +1,9 @@
 Permissions are the gatekeeper to [commands](commands). 
 You can set as many `Permissions` in front of a `Command` as you want. 
 They all have to be met bevore the `Command` will be executed.
-A permissions looks like this:
+It consists of two parts:
+1. An unique name (most of the time the class name)
+2. The Check if the Permission is met:
 ```
 bool CheckPermission(MessageData data, Referenceable target)
 ```
