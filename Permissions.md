@@ -1,0 +1,11 @@
+Permissions are the gatekeeper to [commands](commands). 
+You can set as many `Permissions` in front of a `Command` as you want. 
+They all have to be met bevore the `Command` will be executed.
+A permissions looks like this:
+```
+bool CheckPermission(MessageData data, Referenceable target)
+```
+It gets the data of the command trying to be executed and the `Referenceable` that it will be executed on. It has to return `true` to continue or `false` to stop executing.
+
+`Permissions` should work for any type of object given to them and may not fail ever.
+Also you should not use any other, external, objects other than given to you. 
