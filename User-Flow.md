@@ -5,4 +5,10 @@ After this you should authenticate the user. This is done by using [`loginUser`]
 This upgrades the connection and you can now execute commands like `createDevice` or `addDevice` which will create or add a device respectively. While a user can receive messages, only devices can be pushed to.  
 A message for a user will be distributed to all devices authenticated.  
 
-devices should subscribe to the users messagestream
+devices should subscribe to the users messagestream.
+
+New:
+1. The device Tries to register itself (may need a captcha token) `registerDevice`
+2. The server responds with `captcha_required` error or `registerResponse`
+3. After the user accepted the terms the device registers it with `createUser` or logs in with `loginUser` requiring the existing Device to approve.  
+In each case the `Device` will be added to the `User` and receive messages and be able to send.
