@@ -19,7 +19,7 @@ Wherether or not the `Command` changes/writes something on the resource and has 
 If the command should be sent through an end to end encrypted signal protocoll channel.
 
 ## localPropagation
-If the command should be executed also if the direction is to the managing node. 
+If the command should be executed right away. Also if it hasn't been validated from the managing server yet. 
 
 ## Permissions
 Are Optional requirements to be met bevore the `Command` is executed. More about them [here](permissions)
