@@ -10,7 +10,7 @@ Folowing options are available:
 
 Which are doing the following, all of them are false by default:
 ## ThreadSave
-Definses if the command may have raceconditions in it.  If set to `ture` the command and all others for the same resource will always be executed on the same thread.
+Definses if the command may have raceconditions in it.  If set to `false` the command and all others for the same resource will always be executed on the same thread.
 
 ## Distribute
 Wherether or not the `Command` changes/writes something on the resource and has to be distributed to all other servers holding a copy.
