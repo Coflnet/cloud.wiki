@@ -7,4 +7,4 @@ USER-- clone<x> -->managingServer
 managingServer-- return<x> -->USER
 
 ```
-Keep in mind that it is also possible to `[subscribe](subscribing)` to also get updates.
+Keep in mind that it is also possible to [`subscribe`](subscribing) to also get updates.
