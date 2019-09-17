@@ -12,3 +12,16 @@ The so called `AppData` is an object created by the `User` on the `App`s server.
 
 ## Installation
 An `Install` is the link between a `Device` and an `App`. It is created by a `Device` and has access to `AppData`.
+
+
+## Diagram
+This diagram may help with understanding what coresponds to what in which way.
+```mermaid
+graph LR;
+Device-- runs Instance of--> Installation 
+Installation-- is instance of-->App
+User-- grants acces to--> AppData 
+AppData-- is owned by -->App
+Installation-- saves Data in-->AppData
+User -- uses --> Device
+```
