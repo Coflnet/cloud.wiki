@@ -14,3 +14,20 @@ This should result in a Dialog in device A if the User wants to give full Access
 In Case the User doesn't fully Trust the new device or the Programm (another device could Just be another App in the Same physical device) he would choose partial sync wich only syncs
 * The Keys and History of selected Chats
 * A token to send as the User to These chats
+
+
+Distribution process of messages
+
+```mermaid
+graph LR;
+
+AM[User A mobile Chat] -- How are you? --> chat
+chat --> ADCA[AppData Chat User A]
+chat --> ADGA[AppData GAme User A]
+chat --> ADCB[AppData Chat User Bob]
+ADCA --> AD[User A Desktop Chat]
+ADGA --> ADG[User A Desktop Game]
+ADCB --> BD[User B Desktop Chat]
+ADCB --> BDM[User B Mobile Chat]
+
+```
