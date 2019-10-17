@@ -5,3 +5,4 @@ Key modules are:
 * Networking of commands to correct servers or clients, represented by `CoflnetSocket` 
 * Paralel execution of commands, `ThreadController`
 * Execution of commands (Permission checking, finding correct command) `CommandController`
+* Analysis,statistincs and rate limiting `TrackingController`
