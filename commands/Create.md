@@ -25,6 +25,8 @@ public class RegisterDevice : CreationCommand {
 
         public override Referenceable CreateResource(MessageData data)
         {
+            // check
+            //Captcha.CheckToken(data.GetAs<Params>().captchaToken);
             return new Device ();
         }
 
