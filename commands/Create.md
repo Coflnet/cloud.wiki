@@ -29,6 +29,17 @@ public class RegisterDevice : CreationCommand {
         }
 
         public override string Slug => "registerDevice";
+
+        public class Params : CreationParamsBase
+        {
+                public string captchaToken;
+        }
 }
 ```
- 
+And you can use it like this:
+```
+var localDevice = ClientCore.CreateResource<RegisterDevice,RegisterDevice.Params>(
+        new RegisterDevice.Params(){captchaToken="tokenIgotFromACaptchaProvingThatIamHuman"});
+```
+
+This is/was the method to register Device inside the `Coflnet.Client.DeviceService.Setup()`. It is likely outdated by now.
