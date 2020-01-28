@@ -1,5 +1,5 @@
 ## What is it was does it huh?
-This is a framework to simplify cloud syncing and sending of data. E.g. sending encrypted messages from user a to user b. Or having offline changes to settings/content/game and syncing them to other devices and server storage.
+This is a framework to simplify cloud syncing and sending of data. E.g. sending encrypted messages from user a to user b. Or having offline changes to settings/content/game and syncing them to other devices and redundant server storage.
 
 ```mermaid
 graph LR;
@@ -13,7 +13,7 @@ cloud -- How are you? --> A2[User A desktop Device]
 
 ## How is it done?
 In general there are two types of things, `Referenceable`s and `Command`s.
-* `Referenceable`s have an unique [ids](https://git.coflnet.com/ekwav/cloud/blob/master/Core/Scripts/Data/References.cs#L14) with which they can be found in the cloud
+* `Referenceable`s have an unique [ids](ids) with which they can be found in the cloud
 * `Command`s contain logic with which `Referenceable`s are manipulated. They are bound to a `Referenceable` like methods on a class.
 
 Then there are instances of the cloud generally called `Core`. There is `ServerCore`, `ClientCore` and `DevCore` they all derive of `CoflnetCore` which in itself is a `Referenceable`.
